@@ -1,0 +1,74 @@
+body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #1c1c1c;
+  background: #fbfaf7;
+}
+
+/* top navigation */
+nav {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 14px;
+  border-bottom: 2px solid #1c1c1c;
+  padding: 8px 0 10px;
+  margin-bottom: 28px;
+}
+nav a {
+  margin-right: 20px;
+  color: #1c1c1c;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+nav a.here { font-weight: bold; text-decoration: underline; }
+
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
+h2 {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 44px 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid #cfcabd;
+}
+
+a { color: #1c1c1c; }
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px 0;
+  border: 1px solid #1c1c1c;
+}
+
+pre {
+  background: #1c1c1c;
+  color: #f2f0e8;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 1px solid #cfcabd;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Anything in a .todo box still needs to be written by the team.
+   Replace the text, then delete class="todo". */
+.todo { background: #ffe98a; padding: 1px 5px; }
+
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 16px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #cfcabd; }
+th { font-family: Menlo, Consolas, monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+td:first-child { font-family: Menlo, Consolas, monospace; font-size: 14px; white-space: nowrap; }

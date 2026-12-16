@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEAM NAME: Components</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">Overview</a><a href="components.html" class="here">Components</a><a href="demo.html">Final demo</a></nav>
+
+<h1>Components</h1>
+
+<h2>Raspberry Pi Pico</h2>
+
+<p class="todo">WRITE: what the Pico does in your project, what it runs (CircuitPython 11), and how you checked it works.</p>
+
+<img src="media/pico-board.jpg" alt="A Raspberry Pi Pico H plugged into a Pico Breadboard Kit, with nothing else connected yet." width="560">
+
+<h2>OLED display</h2>
+
+<p class="todo">CONFIRM THE MODEL: you told Claude it is the Adafruit Monochrome 1.12" 128x128 OLED, but your code and file guide are written for the Adafruit 1.5" 128x128 grayscale OLED (product 4741, SSD1327 chip). Check your order or the back of the board and write the right one here.</p>
+
+<p class="todo">WRITE: how the display is wired (Data to GP2, Clk to GP3, VIN to 3V3, GND to GND, I2C address 0x3D), how the game uses the 128 by 128 pixels (playfield on the left, score, lines and next piece on the right), and what self_test.py showed.</p>
+
+<img src="media/oled-placed.jpg" alt="The OLED display pushed into the breadboard next to the Pico, before any wires are added." width="560">
+<img src="media/oled-wired.jpg" alt="The display wired to the Pico with four jumper wires: two to GPIO pins, one to 3.3 V and one to ground." width="400">
+
+<h2>Gamepad</h2>
+
+<p class="todo">WRITE: what the gamepad has (joystick and six buttons, read over I2C at address 0x50 through the cable plugged into the display), what each control does (stick left/right moves, stick down drops, A rotates, B hard drops, Start pauses, Select restarts), and how you tested it.</p>
+
+<!-- Upload a short video of the controls working to the media folder, then delete this comment's arrows to show it.
+<video src="media/gamepad-test.mp4" controls width="560"></video>
+-->
+
+<h2>Game code</h2>
+
+<p class="todo">WRITE: in your own words, how the program works: how the board is stored, how the main loop reads the gamepad and moves the piece, how a full row is found and cleared. Pick one short piece you can explain and paste it here.</p>
+
+<table>
+  <tr><th>File</th><th>Main responsibility</th></tr>
+  <tr><td><a href="code/code.py">code.py</a></td><td>Runs and coordinates the game.</td></tr>
+  <tr><td><a href="code/tetris_core.py">tetris_core.py</a></td><td>Implements the game rules and scoring.</td></tr>
+  <tr><td><a href="code/hw.py">hw.py</a></td><td>Draws the game on the OLED.</td></tr>
+  <tr><td><a href="code/gamepad.py">gamepad.py</a></td><td>Reads the physical controller.</td></tr>
+  <tr><td><a href="code/self_test.py">self_test.py</a></td><td>Tests the OLED and I2C connections.</td></tr>
+</table>
+
+</body>
+</html>
