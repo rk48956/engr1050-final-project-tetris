@@ -6,28 +6,27 @@
   <title>TEAM NAME: Final demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
-  <h2>Clearing a line</h2>
-
-<p class="todo">WRITE: what this video shows and what happens to the score and line count.</p>
-
-<video src="media/line-clear.mp4" controls width="360"></video>
-
-<h2>Topping out</h2>
-
-<p class="todo">WRITE: what happens when the stack reaches the top, and how you restart.</p>
-
-<video src="media/top-out.mp4" controls width="360"></video>
 <body>
 
 <nav><a href="index.html">Overview</a><a href="components.html">Components</a><a href="demo.html" class="here">Final demo</a></nav>
 
 <h1>Final demo</h1>
 
-<p class="todo">WRITE: what the demo should do and what success looks like (for example: pieces fall, the gamepad moves and rotates them, full rows disappear, the score goes up, the music plays, the game ends when the stack reaches the top). Then say what happened when you ran it.</p>
+<p>The demo is a full game played on the hardware. Success means pieces fall on their own, the gamepad moves, rotates and drops them, the score goes up, a full row disappears, and the game ends when the stack reaches the top. The video below shows normal play, and the two after it show a line clear and the end of a game.</p>
 
-<!-- Upload the .mp4 to the media folder (25 MB limit, about a minute of phone video),
-     or upload to YouTube as Unlisted, click Share, then Embed, and paste that code here instead. -->
 <video src="media/final-demo.mp4" controls width="360"></video>
+
+<h2>Clearing a line</h2>
+
+<p>When a row is completely filled it is removed, everything above it moves down, and the line count on the right goes up along with the score.</p>
+
+<video src="media/line-clear.mp4" controls width="360"></video>
+
+<h2>Topping out</h2>
+
+<p>When a new piece has no room to appear, the game is over. The screen switches to inverted colors to show it, and pressing Select or Start begins a new game.</p>
+
+<video src="media/top-out.mp4" controls width="360"></video>
 
 </body>
 </html>
