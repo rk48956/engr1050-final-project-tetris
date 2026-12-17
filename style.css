@@ -72,3 +72,4 @@ table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 16px;
 th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #cfcabd; }
 th { font-family: Menlo, Consolas, monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
 td:first-child { font-family: Menlo, Consolas, monospace; font-size: 14px; white-space: nowrap; }
+h1 + h2 { border-top: none; padding-top: 0; margin-top: 24px; }
