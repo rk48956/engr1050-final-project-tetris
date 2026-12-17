@@ -14,7 +14,7 @@
 
 <h2>Raspberry Pi Pico</h2>
 
-<p class="todo">WRITE: what the Pico does in your project, what it runs (CircuitPython 11), and how you checked it works.</p>
+<p>The Pico is the computer that runs the game. It runs CircuitPython 11, and it starts <code>code.py</code> on its own whenever it is powered. It talks to both the screen and the gamepad over one pair of wires (I2C) on pins GP2 and GP3, running at 400 kHz. When the program starts, it scans that bus and reports which devices answered, which is how we know the Pico and its connections are working.</p>
 
 <img src="media/pico-board.jpg" alt="A Raspberry Pi Pico H plugged into a Pico Breadboard Kit, with nothing else connected yet." width="560">
 
@@ -22,30 +22,52 @@
 
 <p>Adafruit 1.5" 128x128 Grayscale OLED Graphic Display (product 4741, SSD1327 driver chip), connected over I2C.</p>
 
-<p class="todo">WRITE: how the display is wired (Data to GP2, Clk to GP3, VIN to 3V3, GND to GND, I2C address 0x3D), how the game uses the 128 by 128 pixels (playfield on the left, score, lines and next piece on the right), and what self_test.py showed.</p>
+<p>The screen has 128 by 128 pixels, each with 16 brightness levels. It is wired with four jumpers: Data to GP2, Clk to GP3, VIN to 3V3 and GND to GND, and it answers at I2C address 0x3D. The game uses the left side for the playfield, which is 10 cells wide and 20 tall, with each cell 6 pixels square. The right side shows the score, the number of lines cleared and the next piece.</p>
+
+<p>We do not use a display library. <code>hw.py</code> sends the commands and pixel data directly, and it only redraws the rows of the board that changed, which keeps the game responsive. <code>self_test.py</code> checks the screen on its own by drawing a checkerboard with a sample score.</p>
+
+<p>One bug we had to fix: the text on the right side first came out scrambled. Each byte sent to the screen holds two side-by-side pixels, and the code had the two in the wrong order. Swapping them fixed the text.</p>
 
 <img src="media/oled-placed.jpg" alt="The OLED display pushed into the breadboard next to the Pico, before any wires are added." width="560">
 <img src="media/oled-wired.jpg" alt="The display wired to the Pico with four jumper wires: two to GPIO pins, one to 3.3 V and one to ground." width="400">
 
 <h2>Gamepad</h2>
 
-<p class="todo">WRITE: what the gamepad has (joystick and six buttons, read over I2C at address 0x50 through the cable plugged into the display), what each control does (stick left/right moves, stick down drops, A rotates, B hard drops, Start pauses, Select restarts), and how you tested it.</p>
+<p>The gamepad has a joystick and six buttons. It plugs into the connector on the side of the screen, so it shares the same two I2C wires, and it answers at address 0x50. <code>gamepad.py</code> asks it for the button states and the joystick position many times a second.</p>
 
-<!-- Upload a short video of the controls working to the media folder, then delete this comment's arrows to show it.
-<video src="media/gamepad-test.mp4" controls width="560"></video>
--->
+<p>Pushing the joystick left or right moves the piece, and holding it keeps the piece moving. Pushing it down drops the piece faster. A rotates, B drops the piece straight to the bottom, Start pauses, and Select starts a new game. The videos on the <a href="demo.html">Final demo</a> page show the gamepad in use.</p>
 
 <h2>Game code</h2>
 
-<p class="todo">WRITE: in your own words, how the program works: how the board is stored, how the main loop reads the gamepad and moves the piece, how a full row is found and cleared. Pick one short piece you can explain and paste it here.</p>
+<p>The board is stored as 20 numbers, one per row. Each cell in a row is one bit of that number: 1 if a block is there, 0 if it is empty. The walls are stored the same way, as bits that are always 1 on both sides. Each piece is a 4 by 4 grid packed into one number in the same style.</p>
+
+<p>The main loop in <code>code.py</code> repeats many times a second: read the gamepad, try to move or rotate the piece, and move it down one row when its timer runs out. A piece that cannot move down is locked into the board, any full rows are removed, and the rows above shift down. Clearing more rows at once scores more points, and the pieces fall faster every 10 lines.</p>
+
+<p>The function below decides whether a piece can be at a given position. It takes each of the piece's four rows, slides it sideways to the piece's column, and compares it with the board row using AND. If any bit is 1 in both, the piece would overlap a block or a wall, so the move is not allowed.</p>
+
+<pre>
+def fits(self, shape_bits, x, y):
+    if x &lt; -3 or x &gt; 9:
+        return False
+    for k in range(4):
+        nibble = (shape_bits &gt;&gt; (4 * k)) &amp; 0x0F
+        if nibble:
+            board_row = y + k
+            if board_row &gt;= 20:
+                return False
+            wall = self.rows[board_row] if board_row &gt;= 0 else EMPTY_ROW
+            if (nibble &lt;&lt; (x + 3)) &amp; wall:
+                return False
+    return True
+</pre>
 
 <table>
   <tr><th>File</th><th>Main responsibility</th></tr>
-  <tr><td><a href="code/code.py">code.py</a></td><td>Runs and coordinates the game.</td></tr>
-  <tr><td><a href="code/tetris_core.py">tetris_core.py</a></td><td>Implements the game rules and scoring.</td></tr>
-  <tr><td><a href="code/hw.py">hw.py</a></td><td>Draws the game on the OLED.</td></tr>
-  <tr><td><a href="code/gamepad.py">gamepad.py</a></td><td>Reads the physical controller.</td></tr>
-  <tr><td><a href="code/self_test.py">self_test.py</a></td><td>Tests the OLED and I2C connections.</td></tr>
+  <tr><td><a href="code.py">code.py</a></td><td>Runs and coordinates the game.</td></tr>
+  <tr><td><a href="tetris_core.py">tetris_core.py</a></td><td>Implements the game rules and scoring.</td></tr>
+  <tr><td><a href="hw.py">hw.py</a></td><td>Draws the game on the OLED.</td></tr>
+  <tr><td><a href="gamepad.py">gamepad.py</a></td><td>Reads the physical controller.</td></tr>
+  <tr><td><a href="self_test.py">self_test.py</a></td><td>Tests the OLED and I2C connections.</td></tr>
 </table>
 
 </body>
